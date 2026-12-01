@@ -5,7 +5,10 @@ import { mountWelcomePopup } from "./welcome-popup.js";
 import { mountSignInPopup, openSignInModal } from "./signin-popup.js";
 import { openSearchOverlay } from "./search-overlay.js";
 import { escapeHtml, escapeAttr, safeUrl } from "./safe.js";
-import { grantSignupCashIfEligible, claimOrdersByPhoneIfNeeded } from "./profile-seed.js";
+import {
+  grantSignupCashIfEligible, claimOrdersByPhoneIfNeeded,
+  upsertProfileIfPending, ensureProfileFromGoogle, ensureProfileFromPhone,
+} from "./profile-seed.js";
 import { mergeGuestWishlistIntoAccount } from "./wishlist.js";
 import { trackPageview } from "./visit-tracker.js";
 import { toast } from "./toast.js";
@@ -1162,6 +1165,66 @@ if (typeof document !== "undefined") {
   else mountSafe();
 }
 
+// Nudges a logged-in visitor to fill in whichever contact field their login
+// method never gave us: an OTP (phone) account has no email, so order-
+// confirmation emails have nowhere to go; a Google account has no phone, so
+// the WhatsApp invoice/order-update send has nothing to send to; either way
+// a name may still be missing (abandoned the one-time name+PIN step, or the
+// Google profile upsert just ran for the first time this page load). Shown
+// at most once per NUDGE_REAPPEAR_HOURS so it never nags on every page nav,
+// and never on login.html/admin/checkout — same exclusion reasoning as the
+// sign-in popup (assets/signin-popup.js).
+const PROFILE_NUDGE_SHOWN_KEY = "ahamstree_profile_nudge_shown";
+const PROFILE_NUDGE_REAPPEAR_HOURS = 24;
+const PROFILE_NUDGE_EXCLUDED_PATH_PATTERNS = [
+  /\/login\.html$/i,
+  /\/profile\.html$/i,
+  /\/admin/i,
+  /\/checkout\.html$/i,
+  /\/success\.html$/i,
+  /\/cancel\.html$/i,
+];
+
+async function maybeNudgeIncompleteProfile(session) {
+  try {
+    const path = window.location.pathname;
+    if (PROFILE_NUDGE_EXCLUDED_PATH_PATTERNS.some((rx) => rx.test(path))) return;
+
+    const lastShown = Number(localStorage.getItem(PROFILE_NUDGE_SHOWN_KEY) || 0);
+    if (Date.now() - lastShown < PROFILE_NUDGE_REAPPEAR_HOURS * 3600 * 1000) return;
+
+    const user = session.user;
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("full_name, phone, email")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    const hasName = !!(profile?.full_name);
+    const hasPhone = !!(user.phone || profile?.phone);
+    const hasEmail = !!(user.email || profile?.email);
+
+    const missing = [];
+    if (!hasName) missing.push("name");
+    if (!hasPhone) missing.push("WhatsApp number");
+    if (!hasEmail) missing.push("email");
+    if (!missing.length) return;
+
+    localStorage.setItem(PROFILE_NUDGE_SHOWN_KEY, String(Date.now()));
+
+    const missingText = missing.length === 1 ? missing[0] : missing.slice(0, -1).join(", ") + " and " + missing[missing.length - 1];
+    toast({
+      kind: "info",
+      message: `Add your ${missingText} so we can reach you about your orders.`,
+      actionLabel: "Complete profile",
+      onAction: () => { window.location.href = "profile.html"; },
+      duration: 0,
+    });
+  } catch (_) {
+    // Never let this block header hydration.
+  }
+}
+
 export async function hydrateHeaderAuth() {
   initMobileMenu();
   initHeaderOffset();
@@ -1199,6 +1262,23 @@ export async function hydrateHeaderAuth() {
 
   const { data } = await supabase.auth.getSession();
   const loggedIn = !!data?.session?.user;
+
+  // Profile seeding (name/email from Google, phone from a verified OTP
+  // session) — same reasoning as grantSignupCashIfEligible just below: this
+  // is the one call site that covers every sign-in surface site-wide. These
+  // used to be called individually from login.html and the sign-in popup,
+  // which drifted out of sync (the popup's Google button never called
+  // ensureProfileFromGoogle, so a visitor who signed in with Google from
+  // anywhere other than login.html never got their name/email saved to
+  // profiles). Each helper only ever fills in a blank field, never
+  // overwrites one already set, so calling them again on every page load/
+  // auth event is harmless.
+  if (loggedIn) {
+    upsertProfileIfPending(data.session.user.id);
+    ensureProfileFromGoogle(data.session);
+    ensureProfileFromPhone(data.session);
+    maybeNudgeIncompleteProfile(data.session);
+  }
 
   // AhamStree Cash — grant the one-time welcome bonus. hydrateHeaderAuth()
   // runs on every page and re-fires on every auth state change (see the

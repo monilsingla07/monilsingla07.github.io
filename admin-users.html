@@ -128,6 +128,7 @@
                 <th style="padding:8px 10px;text-align:right;">Total Spent</th>
                 <th style="padding:8px 10px;">Last Order</th>
                 <th style="padding:8px 10px;">First Seen</th>
+                <th style="padding:8px 10px;">Registered On</th>
                 <th style="padding:8px 10px;text-align:right;">AhamStree Cash</th>
               </tr>
             </thead>
@@ -347,7 +348,7 @@
       lastCustomers = customers;
 
       if (!customers.length) {
-        tbody.innerHTML = `<tr><td colspan="10" class="small" style="color:var(--text-light);padding:24px 0;text-align:center;">No customers found.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="11" class="small" style="color:var(--text-light);padding:24px 0;text-align:center;">No customers found.</td></tr>`;
         statusMsg.textContent = "";
       } else {
         tbody.innerHTML = customers.map((c, idx) => {
@@ -365,6 +366,7 @@
               <td style="padding:8px 10px;text-align:right;font-weight:700;">${money(c.total_spent_inr)}</td>
               <td style="padding:8px 10px;">${c.last_order_at ? fmtDate(c.last_order_at) : "—"}</td>
               <td style="padding:8px 10px;">${fmtDate(c.created_at)}</td>
+              <td style="padding:8px 10px;">${c.registered_at ? fmtDate(c.registered_at) : "—"}</td>
               <td style="padding:8px 10px;text-align:right;">${c.wallet_balance_inr != null ? money(c.wallet_balance_inr) : "—"}</td>
             </tr>`;
         }).join("");
