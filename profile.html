@@ -211,6 +211,7 @@
     import { escapeHtml, escapeAttr } from "./assets/safe.js";
     import { toE164, claimOrdersByPhoneIfNeeded } from "./assets/profile-seed.js";
 
+    (async () => {
     document.getElementById("header").innerHTML = renderHeader("account");
     document.getElementById("footer").innerHTML = renderFooter();
     hydrateHeaderAuth();
@@ -688,6 +689,7 @@
     } else {
       renderForm(prof ?? {});
     }
+    })();
   </script>
 <!--shell:cookie--><div id="cookieConsent" class="cookie-banner" role="region" aria-label="Cookie consent" hidden>
   <div class="cookie-banner__text">
