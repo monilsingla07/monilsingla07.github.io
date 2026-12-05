@@ -5,23 +5,24 @@
     <link>https://www.ahamstree.com</link>
     <description>Auto-generated Google Merchant Center product feed for AhamStree, regenerated from live Supabase product data.</description>
     <item>
-      <g:id>56a59319-3346-490c-a432-7a33bf7e159c</g:id>
-      <title><![CDATA[Classic Chanderi Cotton Silk Saree]]></title>
-      <description><![CDATA[Pink saree with zari motif of kamal with same color blouse]]></description>
-      <link>https://www.ahamstree.com/product.html?slug=classic-chanderi-cotton-silk-saree</link>
-      <g:image_link>https://mgmgkwoxirvzdnmayhwq.supabase.co/storage/v1/object/public/product-images/AH-CH-161_0.jpg</g:image_link>
-      <g:additional_image_link>https://mgmgkwoxirvzdnmayhwq.supabase.co/storage/v1/object/public/product-images/AH-CH-161_1.jpg</g:additional_image_link>
-      <g:additional_image_link>https://mgmgkwoxirvzdnmayhwq.supabase.co/storage/v1/object/public/product-images/AH-CH-161_2.jpg</g:additional_image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>6899.00 INR</g:price>
-      <g:sale_price>6699.00 INR</g:sale_price>
+      <g:id>bbed78ea-693d-447d-b112-d2b9ff41f42e</g:id>
+      <title><![CDATA[Black-Red suit with Gold flower butti]]></title>
+      <description><![CDATA[Elegant black-red suit with subtle gold round butti motifs for a classy, minimal look. Great for festive dinners, poojas, and small functions.]]></description>
+      <link>https://www.ahamstree.com/product.html?slug=black-red-suit-with-gold-flower-butti</link>
+      <g:image_link>https://mgmgkwoxirvzdnmayhwq.supabase.co/storage/v1/object/public/product-images/Suit%20Images/AH-SU-02_3.jpeg</g:image_link>
+      <g:additional_image_link>https://mgmgkwoxirvzdnmayhwq.supabase.co/storage/v1/object/public/product-images/Suit%20Images/AH-SU-02.jpg</g:additional_image_link>
+      <g:additional_image_link>https://mgmgkwoxirvzdnmayhwq.supabase.co/storage/v1/object/public/product-images/Suit%20Images/AH-SU-02_1.jpg</g:additional_image_link>
+      <g:additional_image_link>https://mgmgkwoxirvzdnmayhwq.supabase.co/storage/v1/object/public/product-images/Suit%20Images/AH-SU-02_2.jpg</g:additional_image_link>
+      <g:availability>out_of_stock</g:availability>
+      <g:price>5299.00 INR</g:price>
       <g:brand>AhamStree</g:brand>
       <g:condition>new</g:condition>
-      <g:google_product_category>8248</g:google_product_category>
-      <g:product_type><![CDATA[Saree]]></g:product_type>
+      <g:google_product_category>5388</g:google_product_category>
+      <g:product_type><![CDATA[Suit]]></g:product_type>
       <g:identifier_exists>no</g:identifier_exists>
-      <g:mpn><![CDATA[AH-CH-161]]></g:mpn>
-      <g:material><![CDATA[Chanderi Handloom Silk-Cotton]]></g:material>
+      <g:mpn><![CDATA[AH-SU-02]]></g:mpn>
+      <g:color><![CDATA[Black-Red]]></g:color>
+      <g:material><![CDATA[Silk-Cotton]]></g:material>
     </item>
     <item>
       <g:id>79823aec-e527-4328-b21e-482c9be975e9</g:id>
@@ -40,6 +41,25 @@
       <g:product_type><![CDATA[Saree]]></g:product_type>
       <g:identifier_exists>no</g:identifier_exists>
       <g:mpn><![CDATA[AH-CH-22]]></g:mpn>
+      <g:material><![CDATA[Chanderi Handloom Silk-Cotton]]></g:material>
+    </item>
+    <item>
+      <g:id>56a59319-3346-490c-a432-7a33bf7e159c</g:id>
+      <title><![CDATA[Classic Chanderi Cotton Silk Saree]]></title>
+      <description><![CDATA[Pink saree with zari motif of kamal with same color blouse]]></description>
+      <link>https://www.ahamstree.com/product.html?slug=classic-chanderi-cotton-silk-saree</link>
+      <g:image_link>https://mgmgkwoxirvzdnmayhwq.supabase.co/storage/v1/object/public/product-images/AH-CH-161_0.jpg</g:image_link>
+      <g:additional_image_link>https://mgmgkwoxirvzdnmayhwq.supabase.co/storage/v1/object/public/product-images/AH-CH-161_1.jpg</g:additional_image_link>
+      <g:additional_image_link>https://mgmgkwoxirvzdnmayhwq.supabase.co/storage/v1/object/public/product-images/AH-CH-161_2.jpg</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>6899.00 INR</g:price>
+      <g:sale_price>6699.00 INR</g:sale_price>
+      <g:brand>AhamStree</g:brand>
+      <g:condition>new</g:condition>
+      <g:google_product_category>8248</g:google_product_category>
+      <g:product_type><![CDATA[Saree]]></g:product_type>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:mpn><![CDATA[AH-CH-161]]></g:mpn>
       <g:material><![CDATA[Chanderi Handloom Silk-Cotton]]></g:material>
     </item>
     <item>
@@ -506,26 +526,6 @@
       <g:mpn><![CDATA[AH-CH-53]]></g:mpn>
       <g:color><![CDATA[Aqua]]></g:color>
       <g:material><![CDATA[Chanderi Handloom Silk-Cotton]]></g:material>
-    </item>
-    <item>
-      <g:id>bbed78ea-693d-447d-b112-d2b9ff41f42e</g:id>
-      <title><![CDATA[Black-Red suit with Gold flower butti]]></title>
-      <description><![CDATA[Elegant black-red suit with subtle gold round butti motifs for a classy, minimal look. Great for festive dinners, poojas, and small functions.]]></description>
-      <link>https://www.ahamstree.com/product.html?slug=black-red-suit-with-gold-flower-butti</link>
-      <g:image_link>https://mgmgkwoxirvzdnmayhwq.supabase.co/storage/v1/object/public/product-images/Suit%20Images/AH-SU-02_3.jpeg</g:image_link>
-      <g:additional_image_link>https://mgmgkwoxirvzdnmayhwq.supabase.co/storage/v1/object/public/product-images/Suit%20Images/AH-SU-02.jpg</g:additional_image_link>
-      <g:additional_image_link>https://mgmgkwoxirvzdnmayhwq.supabase.co/storage/v1/object/public/product-images/Suit%20Images/AH-SU-02_1.jpg</g:additional_image_link>
-      <g:additional_image_link>https://mgmgkwoxirvzdnmayhwq.supabase.co/storage/v1/object/public/product-images/Suit%20Images/AH-SU-02_2.jpg</g:additional_image_link>
-      <g:availability>out_of_stock</g:availability>
-      <g:price>5299.00 INR</g:price>
-      <g:brand>AhamStree</g:brand>
-      <g:condition>new</g:condition>
-      <g:google_product_category>5388</g:google_product_category>
-      <g:product_type><![CDATA[Suit]]></g:product_type>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:mpn><![CDATA[AH-SU-02]]></g:mpn>
-      <g:color><![CDATA[Black-Red]]></g:color>
-      <g:material><![CDATA[Silk-Cotton]]></g:material>
     </item>
     <item>
       <g:id>d75405b2-eb60-4769-a5a8-ba0d50b38fa2</g:id>
