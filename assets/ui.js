@@ -359,7 +359,7 @@ export function renderFooter() {
 
         <div class="footer-monogram" style="grid-column:1/-1;">
           <div class="wordmark">AhamStree</div>
-          <div class="tagline">Eternally Elegant</div>
+          
         </div>
 
         <div>
