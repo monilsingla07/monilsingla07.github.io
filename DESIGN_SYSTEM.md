@@ -160,6 +160,20 @@ tagline cleanup, and the listing/PDP IA items above. Still open:
   leftover `#ffd700` gold accents (sale hero badge/heading, new-arrivals badge
   dot) that survived the original Indigo Loom repaint untouched — not part of
   either approved palette, now replaced.
+- **Deeper sweep after user flagged "pending areas"** — a targeted grep across
+  every non-admin page and asset found a second layer of leftovers neither
+  redesign pass had reached: a hardcoded beige gradient placeholder
+  (`collections.html`), inline JS-set status colours on PDP/account/profile/
+  checkout/orders/track pages (delivery-check, connected/linked, order &
+  payment status, discount amount) that used ad-hoc hex instead of the new
+  `--success`/`--error`/`--warning`/`--info` tokens, a draft-notice banner on
+  terms/privacy/cookies still in old amber, and — unrelated to colour —
+  several pill-shaped (`border-radius: 999px`/`40px`) badges and chips (sale/
+  blog/new-arrivals hero eyebrows, order status badges, a coupon badge, search
+  quick-links) that the original "no pill badges" cleanup had missed outside
+  `assets/styles.css`. All now aligned; `review.html` has unrelated pre-existing
+  uncommitted edits and was left alone — its 3 old gold/neutral star-rating
+  colours are flagged here, not fixed, pending the user's own changes there.
 
 Treat the current state as the foundation checkpoint, not the finished
 redesign.

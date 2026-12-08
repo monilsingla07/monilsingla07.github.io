@@ -17,7 +17,7 @@ body.checkout-page .co-11{color: var(--color-action); flex-shrink: 0; margin-top
 body.checkout-page .co-12{margin-top: 4px; opacity: .8}
 body.checkout-page .co-13{display: flex; gap: 8px}
 body.checkout-page .co-14{padding: 12px 14px; border-radius: 0; border: 1px solid rgba(179,38,30,.35); margin-bottom: 12px}
-body.checkout-page .co-15{color: #b3261e; font-weight: 600}
+body.checkout-page .co-15{color: var(--error); font-weight: 600}
 body.checkout-page .co-16{padding: 16px; border-radius: 0}
 body.checkout-page .co-17{margin: 0 0 8px 0}
 body.checkout-page .co-18{opacity: .8; margin-bottom: 12px}

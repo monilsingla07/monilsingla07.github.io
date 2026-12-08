@@ -461,7 +461,7 @@
       const renderLedgerRow = (l) => {
         const positive = Number(l.amount_inr || 0) >= 0;
         const amtText = (positive ? "+" : "-") + money(Math.abs(Number(l.amount_inr || 0)));
-        const amtColor = positive ? "#3f6b4f" : "#a13d3d";
+        const amtColor = positive ? "#315D43" : "#B42318";
         const when = l.created_at ? new Date(l.created_at).toLocaleString("en-IN") : "-";
         const orderRef = l.orders?.order_number || (l.order_id ? String(l.order_id).slice(0, 8).toUpperCase() : null);
         const orderBit = orderRef ? ` • Order ${escapeHtml(orderRef)}` : "";

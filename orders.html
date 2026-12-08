@@ -18,7 +18,7 @@
        reading like a generic admin dashboard. */
     .status-badge {
       display: inline-flex; align-items: center; gap: 6px;
-      padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      padding: 4px 12px; border-radius: var(--radius-sm); font-size: 11px; font-weight: 600;
       letter-spacing: .04em; text-transform: uppercase;
       border: 1px solid transparent;
     }
@@ -26,12 +26,12 @@
     .status-badge.pending   { background: rgba(148,98,0,.1); color: var(--toast-warning); border-color: rgba(148,98,0,.3); }
     .status-badge.paid      { background: var(--indigo-light); color: var(--indigo); border-color: rgba(47,72,88,.22); }
     .status-badge.shipped   { background: rgba(63,122,138,.1); color: #3f7a8a; border-color: rgba(63,122,138,.28); }
-    .status-badge.delivered { background: rgba(63,107,79,.1); color: #3f6b4f; border-color: rgba(63,107,79,.28); }
-    .status-badge.failed    { background: rgba(161,61,61,.09); color: #a13d3d; border-color: rgba(161,61,61,.26); }
+    .status-badge.delivered { background: rgba(49,93,67,.1); color: #315D43; border-color: rgba(49,93,67,.28); }
+    .status-badge.failed    { background: rgba(180,35,24,.09); color: #B42318; border-color: rgba(180,35,24,.26); }
     .status-badge.cancelled { background: var(--border-light); color: var(--text-light); }
     .payment-pill {
       display: inline-flex; align-items: center; gap: 4px;
-      padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      padding: 2px 9px; border-radius: var(--radius-sm); font-size: 11px; font-weight: 600;
       background: var(--border-light); color: var(--text-light);
     }
     .payment-pill.online { background: var(--indigo-light); color: var(--indigo); }
@@ -102,7 +102,7 @@
     /* ── Return reason chips ────────────────────────────────────────────── */
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
     .chip {
-      padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      padding: 6px 14px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 600;
       border: 1.5px solid var(--border); background: var(--surface); cursor: pointer;
       transition: all 0.15s;
     }
@@ -117,9 +117,9 @@
 
     /* ── Return status badges ───────────────────────────────────────────── */
     .status-badge.ret-req  { background: var(--indigo-light); color: var(--indigo); border-color: rgba(47,72,88,.22); }
-    .status-badge.ret-ok   { background: rgba(63,107,79,.1); color: #3f6b4f; border-color: rgba(63,107,79,.28); }
-    .status-badge.ret-pick { background: rgba(63,107,79,.1); color: #3f6b4f; border-color: rgba(63,107,79,.28); }
-    .status-badge.ret-rej  { background: rgba(161,61,61,.09); color: #a13d3d; border-color: rgba(161,61,61,.26); }
+    .status-badge.ret-ok   { background: rgba(49,93,67,.1); color: #315D43; border-color: rgba(49,93,67,.28); }
+    .status-badge.ret-pick { background: rgba(49,93,67,.1); color: #315D43; border-color: rgba(49,93,67,.28); }
+    .status-badge.ret-rej  { background: rgba(180,35,24,.09); color: #B42318; border-color: rgba(180,35,24,.26); }
     .status-badge.ret-refunded { background: rgba(122,74,107,.09); color: #7a4a6b; border-color: rgba(122,74,107,.26); }
   </style>
 </head>
@@ -613,7 +613,7 @@
         // Update card badge + remove button immediately
         const badge = document.getElementById(`ret-badge-${retOrderId}`);
         if (badge) badge.innerHTML = `
-          <div style="padding:8px 16px; background:#eff6ff; border-bottom:1px solid #bfdbfe;">
+          <div style="padding:8px 16px; background:rgba(36,92,138,.08); border-bottom:1px solid rgba(36,92,138,.25);">
             ${retStatusBadge("requested")}
           </div>`;
         const btn = document.getElementById(`ret-btn-${retOrderId}`);
@@ -691,7 +691,7 @@
         }
         html += `</div>`;
 
-        html += `<div class="small" style="color:#1e40af; margin-bottom:14px;">AWB: <strong>${escapeHtml(awb)}</strong></div>`;
+        html += `<div class="small" style="color:var(--info); margin-bottom:14px;">AWB: <strong>${escapeHtml(awb)}</strong></div>`;
 
         // Timeline
         if (acts.length) {
@@ -836,7 +836,7 @@
             </div>
             <div class="small" style="flex:1;min-width:0;">
               <div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${Number(it.qty || 0)} × ${escapeHtml(it.title)}</div>
-              ${isDiscontinued ? `<div class="small" style="color:#9a3412;margin-top:2px;">No longer available</div>` : ""}
+              ${isDiscontinued ? `<div class="small" style="color:var(--warning);margin-top:2px;">No longer available</div>` : ""}
             </div>
             <div class="small" style="font-weight:700; flex-shrink:0; align-self:center;">${money(it.price_inr)}</div>
           `;
@@ -887,7 +887,7 @@
       // ── Expired payment banner (when TTL is over) ────────────────────────
       // No pay button here — payment window is over.
       const expiredBanner = (isPendingPayment && !isStillActive) ? `
-        <div style="padding:14px 16px; background:#fff7ed; border-top:2px solid #f97316;">
+        <div style="padding:14px 16px; background:rgba(148,98,0,.08); border-top:2px solid var(--warning);">
           <div style="font-weight:900; font-size:14px; margin-bottom:4px;">${icon("clock", { size: 16, cls: "icon-inline" })} Payment window expired</div>
           <div class="small" style="opacity:.85; margin-bottom:10px;">
             This payment link is no longer active. Please start checkout again to create a fresh payment link.
@@ -966,7 +966,7 @@
           <!-- Return status strip (shown when a return exists) -->
           <div id="ret-badge-${o.id}">
             ${rs
-              ? `<div style="padding:8px 16px; background:#eff6ff; border-bottom:1px solid #bfdbfe;">
+              ? `<div style="padding:8px 16px; background:rgba(36,92,138,.08); border-bottom:1px solid rgba(36,92,138,.25);">
                    ${retStatusBadge(rs)}
                  </div>`
               : ""}
@@ -978,7 +978,7 @@
           </div>
 
           <!-- Totals -->
-          <div style="padding:12px 16px; border-top:1px solid var(--border-light); background:#fafafa;">
+          <div style="padding:12px 16px; border-top:1px solid var(--border-light); background:var(--surface-secondary);">
             ${discountRow}
             <div style="display:flex; justify-content:space-between; gap:8px; margin-top:4px;">
               <div class="small" style="opacity:.8;">Shipping</div>
@@ -1013,7 +1013,7 @@
 
           <!-- Return eligibility note for delivered orders with no return yet -->
           ${(isDelivered && !rs)
-            ? `<div style="padding:8px 16px; background:#f8fafc; border-top:1px solid var(--border-light);">
+            ? `<div style="padding:8px 16px; background:var(--surface-secondary); border-top:1px solid var(--border-light);">
                  <div class="small" style="color:#64748b;">
                    Returns accepted only for manufacturing defects, within 48 hours of delivery ·
                    <a href="returns.html" style="color:var(--color-action,#7c3aed); font-weight:600;">Return policy →</a>
@@ -1043,7 +1043,7 @@
 
           if (remaining <= 0) {
             el.textContent = "Expired";
-            el.style.color = "#6b7280";
+            el.style.color = "var(--text-light)";
             // Dim the card — reservation has released
             const card = document.getElementById(`order-card-${o.id}`);
             if (card) card.style.borderColor = "var(--border)";
