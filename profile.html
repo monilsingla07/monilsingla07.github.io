@@ -7,7 +7,7 @@
   <title>Profile — AhamStree</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css" />
 </head>
 <body>
@@ -150,7 +150,6 @@
 <div class="container footer-grid">
 <div class="footer-monogram" style="grid-column:1/-1;">
 <div class="wordmark">AhamStree</div>
-<div class="tagline">Eternally Elegant</div>
 </div>
 <div>
 <div class="footer-title">Quick Links</div>
@@ -302,11 +301,11 @@
           <div style="font-weight:600; font-size:14px; margin-bottom:8px;">Login methods</div>
           <div style="display:flex; align-items:center; gap:8px; font-size:13px; margin-bottom:6px;">
             <span>Google / Email</span>
-            <span class="small" style="color:#3f6b4f;">✓ connected</span>
+            <span class="small" style="color:#315D43;">✓ connected</span>
           </div>
           <div id="phoneLoginRow" style="display:flex; align-items:center; gap:8px; font-size:13px;">
             ${user.phone
-              ? `<span>Phone / OTP</span><span class="small" style="color:#3f6b4f;">✓ linked (+91 ${escapeHtml(String(user.phone).replace(/\D/g, "").slice(-10))})</span>`
+              ? `<span>Phone / OTP</span><span class="small" style="color:#315D43;">✓ linked (+91 ${escapeHtml(String(user.phone).replace(/\D/g, "").slice(-10))})</span>`
               : `<span>Phone / OTP</span><button id="addPhoneBtn" type="button" class="btn secondary" style="padding:6px 12px; font-size:12px;">Add phone number</button>`}
           </div>
           <div id="addPhoneFlow" style="display:none; margin-top:10px; max-width:320px;">
@@ -315,7 +314,7 @@
             </div>
             <label class="small" for="newPhone">WhatsApp number</label>
             <input id="newPhone" class="input" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile" autocomplete="tel" />
-            <div id="errNewPhone" class="small" style="display:none; color:#a13d3d; margin-top:4px;"></div>
+            <div id="errNewPhone" class="small" style="display:none; color:#B42318; margin-top:4px;"></div>
             <div style="display:flex; gap:8px; margin-top:8px;">
               <button id="sendPhoneOtpBtn" type="button" class="btn" style="padding:8px 14px; font-size:13px;">Send code</button>
               <button id="cancelAddPhoneBtn" type="button" class="btn secondary" style="padding:8px 14px; font-size:13px;">Cancel</button>
@@ -323,7 +322,7 @@
             <div id="phoneOtpStep" style="display:none; margin-top:12px;">
               <label class="small" for="newPhoneOtp">Enter the 6-digit code</label>
               <input id="newPhoneOtp" class="input" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" style="max-width:140px; letter-spacing:3px; font-weight:700;" />
-              <div id="errNewPhoneOtp" class="small" style="display:none; color:#a13d3d; margin-top:4px;"></div>
+              <div id="errNewPhoneOtp" class="small" style="display:none; color:#B42318; margin-top:4px;"></div>
               <div style="display:flex; gap:8px; margin-top:8px;">
                 <button id="verifyPhoneOtpBtn" type="button" class="btn" style="padding:8px 14px; font-size:13px;">Verify</button>
               </div>
@@ -343,7 +342,7 @@
 
         <hr/>
 
-        <div id="warn" class="small" style="display:none; margin-bottom:12px; padding:10px 14px; border-left:2px solid #a13d3d; background:rgba(161,61,61,.07); color:#a13d3d;"></div>
+        <div id="warn" class="small" style="display:none; margin-bottom:12px; padding:10px 14px; border-left:2px solid #B42318; background:rgba(180,35,24,.07); color:#B42318;"></div>
 
         <form id="profileForm">
           <div style="display:grid;gap:10px;grid-template-columns: 1fr 1fr;">
@@ -519,7 +518,7 @@
           flow.style.display = "none";
           otpStep.style.display = "none";
           document.getElementById("phoneLoginRow").innerHTML =
-            `<span>Phone / OTP</span><span class="small" style="color:#3f6b4f;">✓ linked (+91 ${escapeHtml(pendingPhone10)})</span>`;
+            `<span>Phone / OTP</span><span class="small" style="color:#315D43;">✓ linked (+91 ${escapeHtml(pendingPhone10)})</span>`;
         };
       }
 

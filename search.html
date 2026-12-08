@@ -6,7 +6,7 @@
   <title>Search — AhamStree</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="assets/styles.css" />
   <style>
@@ -83,7 +83,7 @@
     }
     .search-prompt-quicklinks a {
       font-size: 13px; font-weight: 600; text-decoration: none; color: var(--text);
-      border: 1.5px solid var(--border); border-radius: 999px; padding: var(--space-sm) var(--space-md);
+      border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: var(--space-sm) var(--space-md);
     }
     .search-prompt-quicklinks a:hover { border-color: var(--color-action); color: var(--color-action); background: var(--color-action-lighter); }
   </style>
@@ -259,7 +259,6 @@
 <div class="container footer-grid">
 <div class="footer-monogram" style="grid-column:1/-1;">
 <div class="wordmark">AhamStree</div>
-<div class="tagline">Eternally Elegant</div>
 </div>
 <div>
 <div class="footer-title">Quick Links</div>
@@ -344,7 +343,18 @@
       searchInput.value = initialQuery;
       searchPrompt.style.display = 'none';
       currentPage = Math.max(1, parseInt(urlParams.get('page') || '1', 10) || 1);
-      performSearch(initialQuery, currentPage);
+      performSearch(initialQuery, currentPage).then(() => {
+        // Restore scroll position on back navigation from a product page —
+        // the query + page are already in the URL, so the same results are
+        // re-fetched; only the scroll position itself needs restoring.
+        try {
+          const saved = JSON.parse(sessionStorage.getItem("scrollState:" + location.href) || "null");
+          if (saved && saved.scrollY) {
+            setTimeout(() => { window.scrollTo(0, saved.scrollY); }, 300);
+            sessionStorage.removeItem("scrollState:" + location.href);
+          }
+        } catch (e) {}
+      });
     }
 
     // Search when user types
@@ -454,6 +464,19 @@
       }
     }
   </script>
+
+<script>
+  history.scrollRestoration = "manual";
+  let _scrollSaveTimer;
+  window.addEventListener("scroll", () => {
+    clearTimeout(_scrollSaveTimer);
+    _scrollSaveTimer = setTimeout(() => {
+      try {
+        sessionStorage.setItem("scrollState:" + location.href, JSON.stringify({ scrollY: window.scrollY }));
+      } catch (e) {}
+    }, 200);
+  }, { passive: true });
+</script>
 <!--shell:cookie--><div id="cookieConsent" class="cookie-banner" role="region" aria-label="Cookie consent" hidden>
   <div class="cookie-banner__text">
     We use cookies for analytics so we can improve the site. See our

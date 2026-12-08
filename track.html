@@ -7,7 +7,7 @@
   <title>Track Order — AhamStree</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css" />
 </head>
 <body>
@@ -196,7 +196,6 @@
 <div class="container footer-grid">
 <div class="footer-monogram" style="grid-column:1/-1;">
 <div class="wordmark">AhamStree</div>
-<div class="tagline">Eternally Elegant</div>
 </div>
 <div>
 <div class="footer-title">Quick Links</div>
@@ -393,12 +392,12 @@
               <div style="font-weight:900;font-size:1.05em;">Order ${escapeHtml(o.order_number || "")}</div>
               <div class="small" style="opacity:.75;">Placed ${escapeHtml(fmtDate(o.created_at))}</div>
             </div>
-            <span style="display:inline-block;padding:var(--space-xs) var(--space-md);border-radius:999px;font-size:12px;font-weight:800;background:rgba(124,28,28,.08);color:#7c1c1c;border:1px solid rgba(124,28,28,.25);">${escapeHtml(statusLabel(o.status))}</span>
+            <span style="display:inline-block;padding:var(--space-xs) var(--space-md);border-radius:2px;font-size:12px;font-weight:800;background:rgba(162,68,40,.08);color:var(--color-action);border:1px solid rgba(162,68,40,.25);">${escapeHtml(statusLabel(o.status))}</span>
           </div>
           <div style="margin-top:var(--space-md);">${items || `<div class="small">No item details.</div>`}</div>
           <div style="margin-top:var(--space-sm);">
             ${row("Subtotal", money(o.subtotal_inr))}
-            ${Number(o.discount_inr) > 0 ? row("Discount", "−" + money(o.discount_inr), "color:#16a34a;") : ""}
+            ${Number(o.discount_inr) > 0 ? row("Discount", "−" + money(o.discount_inr), "color:var(--success);") : ""}
             ${Number(o.shipping_inr) > 0 ? row("Shipping", money(o.shipping_inr)) : ""}
             ${Number(o.gst_inr) > 0 ? row("GST (included)", money(o.gst_inr)) : ""}
             ${row("<strong>Total</strong>", "<strong>" + money(o.total_inr) + "</strong>", "border-top:1px solid rgba(0,0,0,.1);margin-top:var(--space-xs);padding-top:var(--space-sm);")}

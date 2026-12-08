@@ -20,7 +20,7 @@
   <meta name="twitter:image" content="https://www.ahamstree.com/hero-1-launch.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css" />
 
   <style>
@@ -33,13 +33,6 @@
       text-align: center;
       position: relative;
       overflow: hidden;
-    }
-    .journal-hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 70% 80% at 50% 110%, rgba(110,34,54,0.07) 0%, transparent 70%);
-      pointer-events: none;
     }
     .journal-kicker {
       font-family: var(--font-body);
@@ -148,7 +141,7 @@
       letter-spacing: 0.18em;
       text-transform: uppercase;
       padding: 5px 12px;
-      border-radius: 40px;
+      border-radius: var(--radius-sm);
     }
     .featured-article-body {
       padding: 40px 40px 36px;
@@ -170,7 +163,7 @@
       color: var(--color-action);
       background: var(--color-action-light);
       padding: 4px 10px;
-      border-radius: 20px;
+      border-radius: 2px;
     }
     .article-date {
       font-size: 12px;
@@ -586,7 +579,6 @@
 <div class="container footer-grid">
 <div class="footer-monogram" style="grid-column:1/-1;">
 <div class="wordmark">AhamStree</div>
-<div class="tagline">Eternally Elegant</div>
 </div>
 <div>
 <div class="footer-title">Quick Links</div>

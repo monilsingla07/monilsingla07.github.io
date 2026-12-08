@@ -20,22 +20,16 @@
   <meta name="twitter:image" content="https://www.ahamstree.com/hero-1-launch.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css" />
   <style>
     /* ── Sale Page Hero ── */
     .sale-hero {
-      background: linear-gradient(135deg, var(--color-action-dark) 0%, var(--color-action) 50%, #9e3050 100%);
+      background: var(--brand-secondary);
       padding: 48px 16px 44px;
       text-align: center;
       position: relative;
       overflow: hidden;
-    }
-    .sale-hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
     }
     .sale-hero-inner { position: relative; z-index: 1; }
     .sale-eyebrow {
@@ -44,7 +38,7 @@
       gap: 8px;
       background: rgba(255,255,255,0.15);
       border: 1px solid rgba(255,255,255,0.25);
-      border-radius: 40px;
+      border-radius: var(--radius-sm);
       padding: 5px 14px;
       font-size: 11px;
       font-weight: 600;
@@ -56,7 +50,7 @@
     .sale-eyebrow-dot {
       width: 6px; height: 6px;
       border-radius: 50%;
-      background: #ffd700;
+      background: #ffd9b8;
       animation: pulse-dot 1.8s ease-in-out infinite;
     }
     @keyframes pulse-dot {
@@ -73,7 +67,7 @@
       letter-spacing: -0.02em;
     }
     .sale-hero h1 span {
-      color: #ffd700;
+      color: #ffd9b8;
     }
     .sale-hero-sub {
       font-size: 15px;
@@ -139,36 +133,9 @@
       height: 260px;
       background: linear-gradient(135deg, var(--bg-warm) 0%, var(--border-light) 100%);
     }
-    .p-card-badge {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: var(--color-action);
-      color: #fff;
-      font-size: var(--font-size-xs);
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      padding: 4px 9px;
-      border-radius: 20px;
-      z-index: 2;
-    }
     .p-card-badge.sale-badge {
-      background: linear-gradient(135deg, var(--color-action-dark), var(--color-action));
+      background: var(--color-accent);
     }
-    .p-card-status-badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      color: #fff;
-      font-size: var(--font-size-xs);
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      padding: 4px 9px;
-      border-radius: 20px;
-      z-index: 4;
-    }
-    .p-card-status-badge.is-new { background: var(--color-action); }
-    .p-card-status-badge.is-sold { background: #6b6b6b; }
     .p-card-sold-overlay {
       position: absolute;
       inset: 0;
@@ -432,7 +399,6 @@
 <div class="container footer-grid">
 <div class="footer-monogram" style="grid-column:1/-1;">
 <div class="wordmark">AhamStree</div>
-<div class="tagline">Eternally Elegant</div>
 </div>
 <div>
 <div class="footer-title">Quick Links</div>
@@ -583,17 +549,28 @@
       if (st.isLoading || !st.hasMore) return;
       st.isLoading = true;
 
+      // Back navigation lands here with `first` true again — if the shopper
+      // had paged past the first screen with Load more / infinite scroll,
+      // re-fetching only PAGE_SIZE items would make the page shorter than
+      // their saved scroll position (jumping them to the wrong spot). So on
+      // first load, check for a saved offset and re-fetch everything they'd
+      // already seen in one request before restoring scroll.
+      let restoreTarget = 0;
       if (first){
         grid.innerHTML = "";
         st.offset = 0;
         st.hasMore = true;
+        try {
+          const saved = JSON.parse(sessionStorage.getItem("scrollState:" + location.href) || "null");
+          if (saved && saved.offset > PAGE_SIZE) restoreTarget = saved.offset;
+        } catch(e) {}
       } else {
         loadMoreBtn.textContent = "Loading…";
         loadMoreBtn.disabled = true;
       }
 
       const from = st.offset;
-      const to = st.offset + PAGE_SIZE;
+      const to = restoreTarget > 0 ? restoreTarget : st.offset + PAGE_SIZE;
 
       const { data, error } = await supabase
         .from("products")
@@ -612,8 +589,14 @@
       }
 
       const rows = data ?? [];
-      st.hasMore = rows.length > PAGE_SIZE;
-      const slice = st.hasMore ? rows.slice(0, PAGE_SIZE) : rows;
+      let slice;
+      if (restoreTarget > 0) {
+        st.hasMore = rows.length > restoreTarget;
+        slice = st.hasMore ? rows.slice(0, restoreTarget) : rows;
+      } else {
+        st.hasMore = rows.length > PAGE_SIZE;
+        slice = st.hasMore ? rows.slice(0, PAGE_SIZE) : rows;
+      }
 
       const normalized = slice.map(withCardImages);
 
@@ -628,11 +611,13 @@
 
       // Restore scroll on back navigation (first load only)
       if (st.offset === slice.length) {
-        const savedScroll = sessionStorage.getItem("scrollPos:" + location.href);
-        if (savedScroll) {
-          setTimeout(() => { window.scrollTo(0, Number(savedScroll)); }, 300);
-          sessionStorage.removeItem("scrollPos:" + location.href);
-        }
+        try {
+          const saved = JSON.parse(sessionStorage.getItem("scrollState:" + location.href) || "null");
+          if (saved && saved.scrollY) {
+            setTimeout(() => { window.scrollTo(0, saved.scrollY); }, 300);
+            sessionStorage.removeItem("scrollState:" + location.href);
+          }
+        } catch(e) {}
       }
 
       if (!window.__saleBound){
@@ -656,7 +641,9 @@
   window.addEventListener("scroll", () => {
     clearTimeout(_scrollSaveTimer);
     _scrollSaveTimer = setTimeout(() => {
-      sessionStorage.setItem("scrollPos:" + location.href, String(window.scrollY));
+      try {
+        sessionStorage.setItem("scrollState:" + location.href, JSON.stringify({ scrollY: window.scrollY, offset: (window.__saleState || {}).offset || 0 }));
+      } catch(e) {}
     }, 200);
   }, { passive: true });
 </script>
