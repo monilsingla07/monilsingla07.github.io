@@ -127,11 +127,21 @@
 .testimonial-quote{font-family:var(--font-heading);font-style:italic;font-weight:500;font-size:19px;line-height:1.5;color:var(--text);margin:0 0 16px}
 .testimonial-rule{width:32px;height:1px;background:var(--color-accent);margin-bottom:12px}
 .testimonial-foot{display:flex;align-items:center;gap:10px}
-.testimonial-avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;flex-shrink:0}
 .testimonial-name{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text)}
 .testimonial-place{font-size:12px;color:var(--text-light);margin-top:1px}
 @media (max-width:900px){.testimonial-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 32px}}
 @media (max-width:600px){.testimonial-grid{grid-template-columns:minmax(0,1fr);gap:32px}.testimonial-quote{font-size:17px}}
+
+/* Customer gallery — real photos customers sent in, kept visually
+   separate from the testimonial quote cards above (see assets/site-
+   content.js hydrateCustomerGallery()). A plain photo grid rather than
+   a card: the photo itself is the content, the caption is secondary. */
+.cg-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:8px}
+.cg-item{margin:0;border-radius:var(--radius-md);overflow:hidden;background:var(--bg-warm);position:relative}
+.cg-photo{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.cg-caption{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 10px;font-size:12px;color:var(--text-inverse);background:linear-gradient(to top,rgba(43,36,30,.75),rgba(43,36,30,0));letter-spacing:.02em}
+@media (max-width:900px){.cg-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+@media (max-width:600px){.cg-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cg-caption{font-size:11px;padding:14px 8px 8px}}
 
 /* ── PDP spec strip — replaces the old bordered spec-sheet grid (grid
    lines + tinted background cells) with an understated horizontal list:
