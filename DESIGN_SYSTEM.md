@@ -79,21 +79,62 @@ handful of elements per page, pull it back.
   physical receipt footer in `assets/thermal-printer.js` is untouched — it's
   print output, not on-screen UI, and out of scope here.)
 
+## Listing / PDP information architecture (sections 8–9 of the brief)
+
+Audited against the brief's explicit asks:
+
+- **PDP accordions** — already replaced by a tab bar (`#infoTabBar` /
+  `.pd-tabbar`, proper `role="tablist"`/`aria-selected` wiring) before this
+  pass; no accordion-heavy PDP to fix.
+- **Sticky mobile purchase bar** — already present (`#pdMobileBar` /
+  `.pd-mobile-bar`), cleaned of glassmorphism in the chrome pass above.
+- **Filter/scroll persistence across back-navigation** — `products.html` and
+  `collection.html` already had this. `sale.html` had it but the pagination
+  offset tracking was broken (re-fetching only one page's worth of items on
+  back-nav instead of everything the shopper had already scrolled past, so
+  the saved scroll position landed past the end of a shorter page);
+  `search.html` had no scroll-restore at all. Both fixed to match the
+  `products.html` pattern (`sessionStorage` keyed by full URL, storing both
+  `scrollY` and the paging offset).
+
 ## Still generic / not yet addressed
 
 This pass reworked the **shared chrome** that every page inherits
 (`assets/styles.css`, `assets/ui.js` header/footer, buttons, cards, badges,
-hero banner shell, filter drawer, mobile nav) plus the sitewide font swap
-and tagline cleanup. It has not yet gone page-by-page for:
+hero banner shell, filter drawer, mobile nav), the sitewide font swap and
+tagline cleanup, and the listing/PDP IA items above. Still open:
 
 - Homepage section copy and structure beyond the hero/category tiles
   (brand-story section, product-discovery layout).
-- Product listing / PDP layout-level changes (filters UX, PDP info
-  architecture) called for in sections 8–9 of the brief.
 - Cart/checkout/account page-specific styling beyond what the shared
-  tokens already cascade into.
+  tokens already cascade into (audited — already token-driven and
+  restrained, no gradients/shadows/glassmorphism found needing removal).
 - Any further "generic AI copy" audit beyond the one flagged phrase found
   sitewide ("Eternally Elegant"). A full copy pass per page is still open.
+
+## Testing & verification (Phase 5)
+
+- **Functional regression** — ran the existing Playwright suite (`tests/`)
+  against this branch's local site. 114 passed, 40 skipped, 3 failed — all
+  3 failures pre-date this redesign and are unrelated to it: a stale sold-out
+  product fixture, an admin print-labels page the test checks for `<canvas>`
+  elements that the current code renders as `<img>` instead, and a filter-chip
+  test calling `.check()` directly on a radio input that's intentionally
+  visually-hidden (1px-clipped) for accessibility, instead of clicking the
+  visible chip label. No regressions from this redesign's CSS/JS changes.
+- **WCAG 2.2 AA contrast** — computed relative-luminance contrast ratios for
+  every rendered token pair (body text, buttons, footer/topbar text, links).
+  All pass 4.5:1 for normal text / 3:1 for large text. `--color-neutral-border`
+  against the main background sits around 1.3:1, same as the previous palette's
+  border colour (~1.33:1) — not a regression, but a pre-existing low-contrast
+  divider that's purely decorative on cards; it would only matter under WCAG
+  1.4.11 for an interactive control boundary (e.g. `.input`), and that was
+  already true before this redesign.
+- **Focus-visible** — the sitewide `:focus-visible{outline:2px solid
+  var(--focus-ring)}` rule uses `outline`, not `box-shadow`, so removing
+  box-shadows elsewhere didn't weaken it. Checked outline contrast against
+  every background it appears on (light surfaces, footer, topbar, lightbox,
+  toasts) — all comfortably clear 3:1.
 
 Treat the current state as the foundation checkpoint, not the finished
 redesign.
