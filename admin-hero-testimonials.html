@@ -149,14 +149,15 @@
           <div style="font-weight:700;" id="tFormTitle">New testimonial</div>
           <input type="hidden" id="t_id" />
 
+          <div class="pm-hint" style="margin-bottom:10px;">Leave Quote and Customer name blank if you're only adding a photo for the homepage's "As Worn By You" gallery — that section doesn't need a name or a written quote, just the photo.</div>
           <div class="pm-row">
             <div class="full">
-              <label class="pm-label">Quote *</label>
-              <textarea id="t_quote" class="input" placeholder="e.g. Beautiful weave and the saree looked even better in person."></textarea>
+              <label class="pm-label">Quote</label>
+              <textarea id="t_quote" class="input" placeholder="e.g. Beautiful weave and the saree looked even better in person. Leave blank for a photo-only gallery entry."></textarea>
             </div>
             <div>
-              <label class="pm-label">Customer name *</label>
-              <input id="t_customer_name" class="input" placeholder="e.g. Babita" />
+              <label class="pm-label">Customer name</label>
+              <input id="t_customer_name" class="input" placeholder="e.g. Babita (optional)" />
             </div>
             <div>
               <label class="pm-label">Customer place</label>
@@ -491,7 +492,7 @@
             <div style="font-weight:700;">${escapeHtml(t.customer_name || "")} <span class="small" style="font-weight:400; color:var(--text-light);">${escapeHtml(t.customer_place || "")}</span>
               <span class="pm-badge ${t.is_active ? "active" : "inactive"}" style="margin-left:8px;">${t.is_active ? "Active" : "Inactive"}</span>
             </div>
-            <div class="small" style="color:var(--text-light); margin-top:4px;">"${escapeHtml(t.quote || "")}"</div>
+            <div class="small" style="color:var(--text-light); margin-top:4px;">${t.quote ? `"${escapeHtml(t.quote)}"` : "<em>Photo only — no quote, won't appear in Testimonials</em>"}</div>
             <div class="small" style="color:var(--text-light); margin-top:2px;">${"★".repeat(Math.max(0, Math.min(5, t.stars || 0)))} · Order ${escapeHtml(String(t.sort_order ?? 0))} · Updated ${new Date(t.updated_at).toLocaleString("en-IN")}</div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">

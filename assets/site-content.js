@@ -319,7 +319,10 @@ export async function hydrateTestimonials() {
   try {
     const res = await fetch(TESTIMONIALS_URL, { method: "GET" });
     const data = res.ok ? await res.json().catch(() => null) : null;
-    const items = Array.isArray(data?.testimonials) ? data.testimonials : [];
+    const all = Array.isArray(data?.testimonials) ? data.testimonials : [];
+    // A record with a photo but no written quote exists only for the
+    // Customer Gallery section below — it has nothing to show here.
+    const items = all.filter((t) => t.quote && t.quote.trim());
 
     if (items.length === 0) {
       if (section) section.style.display = "none";
