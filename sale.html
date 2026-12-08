@@ -25,17 +25,11 @@
   <style>
     /* ── Sale Page Hero ── */
     .sale-hero {
-      background: linear-gradient(135deg, var(--color-action-dark) 0%, var(--color-action) 50%, #9e3050 100%);
+      background: var(--color-deep-indigo);
       padding: 48px 16px 44px;
       text-align: center;
       position: relative;
       overflow: hidden;
-    }
-    .sale-hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
     }
     .sale-hero-inner { position: relative; z-index: 1; }
     .sale-eyebrow {
@@ -139,36 +133,9 @@
       height: 260px;
       background: linear-gradient(135deg, var(--bg-warm) 0%, var(--border-light) 100%);
     }
-    .p-card-badge {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: var(--color-action);
-      color: #fff;
-      font-size: var(--font-size-xs);
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      padding: 4px 9px;
-      border-radius: 20px;
-      z-index: 2;
-    }
     .p-card-badge.sale-badge {
-      background: linear-gradient(135deg, var(--color-action-dark), var(--color-action));
+      background: var(--color-accent);
     }
-    .p-card-status-badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      color: #fff;
-      font-size: var(--font-size-xs);
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      padding: 4px 9px;
-      border-radius: 20px;
-      z-index: 4;
-    }
-    .p-card-status-badge.is-new { background: var(--color-action); }
-    .p-card-status-badge.is-sold { background: #6b6b6b; }
     .p-card-sold-overlay {
       position: absolute;
       inset: 0;

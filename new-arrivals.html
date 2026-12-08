@@ -25,26 +25,11 @@
   <style>
     /* ── New Arrivals Hero ── */
     .na-hero {
-      background: linear-gradient(160deg, #faf8f4 0%, #f3ede2 60%, #ecddd0 100%);
+      background: var(--bg-warm);
       border-bottom: 1px solid var(--border-light);
       padding: 52px 16px 44px;
       position: relative;
       overflow: hidden;
-    }
-    .na-hero::after {
-      content: "NEW";
-      position: absolute;
-      right: -40px;
-      top: 50%;
-      transform: translateY(-50%) rotate(12deg);
-      font-family: var(--font-heading);
-      font-size: clamp(100px, 18vw, 200px);
-      font-weight: 700;
-      color: rgba(110,34,54,0.05);
-      letter-spacing: -0.04em;
-      pointer-events: none;
-      line-height: 1;
-      user-select: none;
     }
     .na-hero-inner {
       max-width: 1320px;
@@ -152,7 +137,7 @@
       letter-spacing: 0.18em;
       text-transform: uppercase;
       padding: 4px 9px;
-      border-radius: 20px;
+      border-radius: 2px;
       z-index: 4;
     }
     /* Sold Out takes the same top-left corner slot as New when both would apply */
@@ -167,7 +152,7 @@
       letter-spacing: 0.18em;
       text-transform: uppercase;
       padding: 4px 9px;
-      border-radius: 20px;
+      border-radius: 2px;
       z-index: 4;
     }
     .p-card-sale-badge {
@@ -179,7 +164,7 @@
       font-size: var(--font-size-xs);
       font-weight: 700;
       padding: 4px 9px;
-      border-radius: 20px;
+      border-radius: 2px;
       z-index: 2;
     }
     .p-card-sold-overlay {
