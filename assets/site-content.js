@@ -285,12 +285,15 @@ const stars5 = (n) => "★★★★★".slice(0, Math.max(0, Math.min(5, Number(
 // gold rule, no card box) rather than a bordered testimonial card — the
 // boxed-card-with-lettered-avatar pattern read as generic template chrome
 // against the rest of the site's editorial, photography-led design.
+//
+// Text-only by design — a customer photo attached to this same record
+// is surfaced separately in the Customer Gallery section below (see
+// customerPhotoHtml / hydrateCustomerGallery), not inlined into the quote
+// card itself, so the two reads (what they said vs. what they look like
+// wearing it) stay visually distinct instead of competing for attention.
 function testimonialCardHtml(t) {
   const name = t.customer_name || "";
   const place = t.customer_place || "";
-  const avatarHtml = t.photo_url
-    ? `<img class="testimonial-avatar" src="${safeSrc(t.photo_url)}" alt="${escapeAttr(name)}" loading="lazy" onerror="this.remove()">`
-    : "";
 
   return `
     <div class="testimonial-item">
@@ -299,7 +302,6 @@ function testimonialCardHtml(t) {
       <p class="testimonial-quote">${escapeHtml(t.quote || "")}</p>
       <div class="testimonial-rule" aria-hidden="true"></div>
       <div class="testimonial-foot">
-        ${avatarHtml}
         <div>
           <div class="testimonial-name">${escapeHtml(name)}</div>
           ${place ? `<div class="testimonial-place">${escapeHtml(place)}</div>` : ""}
@@ -328,5 +330,53 @@ export async function hydrateTestimonials() {
   } catch (e) {
     console.error("hydrateTestimonials error:", e);
     if (section) section.style.display = "none";
+  }
+}
+
+/* ────────────────── Customer gallery ────────────────── */
+
+// Real photos customers sent in of themselves wearing the piece — the
+// proof of authenticity the quote text alone can't give. Pulled from the
+// same admin-managed testimonial records (Admin -> Hero & Testimonials ->
+// "Customer photo" field) as hydrateTestimonials() above, but filtered to
+// only the ones with a photo attached and rendered as its own photo-grid
+// section, not folded into the testimonial quote cards. A record can
+// appear in both sections (once as a quote, once as a photo) since the
+// two tell different things about the same customer.
+function customerPhotoHtml(t) {
+  const name = t.customer_name || "";
+  const place = t.customer_place || "";
+  const caption = [name, place].filter(Boolean).join(", ");
+  const alt = name ? `${name}, wearing an AhamStree piece` : "An AhamStree customer wearing their piece";
+
+  return `
+    <figure class="cg-item">
+      <img class="cg-photo" src="${safeSrc(t.photo_url)}" alt="${escapeAttr(alt)}" loading="lazy" onerror="this.closest('.cg-item').remove()">
+      ${caption ? `<figcaption class="cg-caption">${escapeHtml(caption)}</figcaption>` : ""}
+    </figure>
+  `;
+}
+
+export async function hydrateCustomerGallery() {
+  const section = document.getElementById("customerGallerySection");
+  const grid = document.getElementById("customerGalleryGrid");
+  if (!grid) return;
+
+  try {
+    const res = await fetch(TESTIMONIALS_URL, { method: "GET" });
+    const data = res.ok ? await res.json().catch(() => null) : null;
+    const items = Array.isArray(data?.testimonials) ? data.testimonials : [];
+    const withPhoto = items.filter((t) => t.photo_url);
+
+    if (withPhoto.length === 0) {
+      if (section) section.hidden = true;
+      return;
+    }
+
+    grid.innerHTML = withPhoto.map(customerPhotoHtml).join("");
+    if (section) section.hidden = false;
+  } catch (e) {
+    console.error("hydrateCustomerGallery error:", e);
+    if (section) section.hidden = true;
   }
 }
