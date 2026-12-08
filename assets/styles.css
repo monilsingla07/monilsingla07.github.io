@@ -134,17 +134,18 @@
 
 /* Customer gallery — real photos customers sent in, kept visually
    separate from the testimonial quote cards above (see assets/site-
-   content.js hydrateCustomerGallery()). CSS-columns masonry so each
-   photo keeps its natural aspect ratio (no forced crop) and reads as
-   its own floating card — a single cohesive grid instead of photos
-   butted up edge-to-edge. 2 columns on mobile, more on wider screens. */
-.cg-grid{column-count:2;column-gap:12px;margin-top:8px}
-.cg-item{display:inline-block;width:100%;break-inside:avoid;margin:0 0 12px;border-radius:var(--radius-md);overflow:hidden;background:var(--bg-warm);box-shadow:0 6px 18px rgba(43,36,30,.14);position:relative}
-.cg-photo{width:100%;height:auto;display:block}
+   content.js hydrateCustomerGallery()). A uniform grid of shadowed
+   "floating" cards — tried CSS-columns masonry first, but letting
+   each photo keep its natural height made columns fill unevenly and
+   the bottom edge ragged. Equal-height cards (object-fit: cover) keep
+   it reading as one clean, cohesive grid instead. */
+.cg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+.cg-item{margin:0;border-radius:var(--radius-md);overflow:hidden;background:var(--bg-warm);box-shadow:0 6px 18px rgba(43,36,30,.14);position:relative}
+.cg-photo{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
 .cg-caption{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 10px;font-size:12px;color:var(--text-inverse);background:linear-gradient(to top,rgba(43,36,30,.75),rgba(43,36,30,0));letter-spacing:.02em}
-@media (min-width:600px){.cg-grid{column-count:3;column-gap:18px}.cg-item{margin-bottom:18px}}
-@media (min-width:900px){.cg-grid{column-count:4;column-gap:20px}.cg-item{margin-bottom:20px}}
-@media (min-width:1280px){.cg-grid{column-count:5}}
+@media (min-width:600px){.cg-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+@media (min-width:900px){.cg-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}}
+@media (min-width:1280px){.cg-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media (max-width:600px){.cg-caption{font-size:11px;padding:14px 8px 8px}}
 
 /* ── PDP spec strip — replaces the old bordered spec-sheet grid (grid
