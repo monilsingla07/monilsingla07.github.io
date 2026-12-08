@@ -549,17 +549,28 @@
       if (st.isLoading || !st.hasMore) return;
       st.isLoading = true;
 
+      // Back navigation lands here with `first` true again — if the shopper
+      // had paged past the first screen with Load more / infinite scroll,
+      // re-fetching only PAGE_SIZE items would make the page shorter than
+      // their saved scroll position (jumping them to the wrong spot). So on
+      // first load, check for a saved offset and re-fetch everything they'd
+      // already seen in one request before restoring scroll.
+      let restoreTarget = 0;
       if (first){
         grid.innerHTML = "";
         st.offset = 0;
         st.hasMore = true;
+        try {
+          const saved = JSON.parse(sessionStorage.getItem("scrollState:" + location.href) || "null");
+          if (saved && saved.offset > PAGE_SIZE) restoreTarget = saved.offset;
+        } catch(e) {}
       } else {
         loadMoreBtn.textContent = "Loading…";
         loadMoreBtn.disabled = true;
       }
 
       const from = st.offset;
-      const to = st.offset + PAGE_SIZE;
+      const to = restoreTarget > 0 ? restoreTarget : st.offset + PAGE_SIZE;
 
       const { data, error } = await supabase
         .from("products")
@@ -578,8 +589,14 @@
       }
 
       const rows = data ?? [];
-      st.hasMore = rows.length > PAGE_SIZE;
-      const slice = st.hasMore ? rows.slice(0, PAGE_SIZE) : rows;
+      let slice;
+      if (restoreTarget > 0) {
+        st.hasMore = rows.length > restoreTarget;
+        slice = st.hasMore ? rows.slice(0, restoreTarget) : rows;
+      } else {
+        st.hasMore = rows.length > PAGE_SIZE;
+        slice = st.hasMore ? rows.slice(0, PAGE_SIZE) : rows;
+      }
 
       const normalized = slice.map(withCardImages);
 
@@ -594,11 +611,13 @@
 
       // Restore scroll on back navigation (first load only)
       if (st.offset === slice.length) {
-        const savedScroll = sessionStorage.getItem("scrollPos:" + location.href);
-        if (savedScroll) {
-          setTimeout(() => { window.scrollTo(0, Number(savedScroll)); }, 300);
-          sessionStorage.removeItem("scrollPos:" + location.href);
-        }
+        try {
+          const saved = JSON.parse(sessionStorage.getItem("scrollState:" + location.href) || "null");
+          if (saved && saved.scrollY) {
+            setTimeout(() => { window.scrollTo(0, saved.scrollY); }, 300);
+            sessionStorage.removeItem("scrollState:" + location.href);
+          }
+        } catch(e) {}
       }
 
       if (!window.__saleBound){
@@ -622,7 +641,9 @@
   window.addEventListener("scroll", () => {
     clearTimeout(_scrollSaveTimer);
     _scrollSaveTimer = setTimeout(() => {
-      sessionStorage.setItem("scrollPos:" + location.href, String(window.scrollY));
+      try {
+        sessionStorage.setItem("scrollState:" + location.href, JSON.stringify({ scrollY: window.scrollY, offset: (window.__saleState || {}).offset || 0 }));
+      } catch(e) {}
     }, 200);
   }, { passive: true });
 </script>

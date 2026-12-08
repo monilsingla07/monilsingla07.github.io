@@ -343,7 +343,18 @@
       searchInput.value = initialQuery;
       searchPrompt.style.display = 'none';
       currentPage = Math.max(1, parseInt(urlParams.get('page') || '1', 10) || 1);
-      performSearch(initialQuery, currentPage);
+      performSearch(initialQuery, currentPage).then(() => {
+        // Restore scroll position on back navigation from a product page —
+        // the query + page are already in the URL, so the same results are
+        // re-fetched; only the scroll position itself needs restoring.
+        try {
+          const saved = JSON.parse(sessionStorage.getItem("scrollState:" + location.href) || "null");
+          if (saved && saved.scrollY) {
+            setTimeout(() => { window.scrollTo(0, saved.scrollY); }, 300);
+            sessionStorage.removeItem("scrollState:" + location.href);
+          }
+        } catch (e) {}
+      });
     }
 
     // Search when user types
@@ -453,6 +464,19 @@
       }
     }
   </script>
+
+<script>
+  history.scrollRestoration = "manual";
+  let _scrollSaveTimer;
+  window.addEventListener("scroll", () => {
+    clearTimeout(_scrollSaveTimer);
+    _scrollSaveTimer = setTimeout(() => {
+      try {
+        sessionStorage.setItem("scrollState:" + location.href, JSON.stringify({ scrollY: window.scrollY }));
+      } catch (e) {}
+    }, 200);
+  }, { passive: true });
+</script>
 <!--shell:cookie--><div id="cookieConsent" class="cookie-banner" role="region" aria-label="Cookie consent" hidden>
   <div class="cookie-banner__text">
     We use cookies for analytics so we can improve the site. See our
