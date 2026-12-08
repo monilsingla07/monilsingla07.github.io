@@ -44,13 +44,14 @@
       <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:16px;">
         <div>
           <h2 style="margin:0;">Hero &amp; Testimonials</h2>
-          <div class="small" style="color:var(--text-light); margin-top:4px;">Controls the homepage hero banner carousel and the customer testimonials section. Changes go live immediately — no code changes needed.</div>
+          <div class="small" style="color:var(--text-light); margin-top:4px;">Controls the homepage hero banner carousel, customer testimonials, and the customer photo gallery. Changes go live immediately — no code changes needed.</div>
         </div>
       </div>
 
-      <div class="aht-tabs">
+      <div class="aht-tabs" id="mainTabs">
         <button type="button" class="aht-tab active" data-tab="hero">Hero Slides</button>
         <button type="button" class="aht-tab" data-tab="testimonials">Testimonials</button>
+        <button type="button" class="aht-tab" data-tab="gallery">Customer Gallery</button>
       </div>
 
       <!-- ══════════ HERO SLIDES ══════════ -->
@@ -149,15 +150,14 @@
           <div style="font-weight:700;" id="tFormTitle">New testimonial</div>
           <input type="hidden" id="t_id" />
 
-          <div class="pm-hint" style="margin-bottom:10px;">Leave Quote and Customer name blank if you're only adding a photo for the homepage's "As Worn By You" gallery — that section doesn't need a name or a written quote, just the photo.</div>
           <div class="pm-row">
             <div class="full">
-              <label class="pm-label">Quote</label>
-              <textarea id="t_quote" class="input" placeholder="e.g. Beautiful weave and the saree looked even better in person. Leave blank for a photo-only gallery entry."></textarea>
+              <label class="pm-label">Quote *</label>
+              <textarea id="t_quote" class="input" placeholder="e.g. Beautiful weave and the saree looked even better in person."></textarea>
             </div>
             <div>
-              <label class="pm-label">Customer name</label>
-              <input id="t_customer_name" class="input" placeholder="e.g. Babita (optional)" />
+              <label class="pm-label">Customer name *</label>
+              <input id="t_customer_name" class="input" placeholder="e.g. Babita" />
             </div>
             <div>
               <label class="pm-label">Customer place</label>
@@ -196,6 +196,55 @@
 
         <div class="section-title" style="font-size:13px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--text-light); margin:24px 0 10px;">All testimonials</div>
         <div id="testiList"></div>
+      </div>
+
+      <!-- ══════════ CUSTOMER GALLERY ══════════ -->
+      <!-- Not a "testimonial" — this is just a photo, no quote needed.
+           Under the hood it's stored in the same testimonials table
+           (photo_url with no quote), but an admin adding a customer photo
+           should never have to think about quotes, stars, or the word
+           "testimonial" to do it — hence its own tab, form and list. -->
+      <div class="aht-panel" id="panelGallery">
+        <div class="pm-card">
+          <div style="font-weight:700;" id="gFormTitle">New gallery photo</div>
+          <input type="hidden" id="g_id" />
+
+          <div class="pm-row">
+            <div class="full">
+              <label class="pm-label">Photo *</label>
+              <input id="g_photo_file" type="file" accept="image/jpeg,image/png,image/webp" class="input" />
+              <div class="pm-hint">JPEG, PNG, or WEBP, up to 5MB. This is the whole point of a gallery entry — required.</div>
+              <input type="hidden" id="g_photo_url" />
+              <div id="galleryPhotoPreview" style="margin-top:8px;"></div>
+            </div>
+            <div>
+              <label class="pm-label">Customer name (optional)</label>
+              <input id="g_customer_name" class="input" placeholder="e.g. Babita" />
+            </div>
+            <div>
+              <label class="pm-label">Customer place (optional)</label>
+              <input id="g_customer_place" class="input" placeholder="e.g. Gurgaon" />
+            </div>
+            <div>
+              <label class="pm-label">Display order</label>
+              <input id="g_sort_order" class="input" type="number" step="1" value="0" />
+              <div class="pm-hint">Lower numbers show first.</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; margin-top:22px;">
+              <input id="g_is_active" type="checkbox" style="width:16px; height:16px;" checked />
+              <label for="g_is_active" style="font-size:13px; font-weight:700;">Active (visitors will see this photo)</label>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; align-items:center;">
+            <button id="btnSaveGallery" class="btn">Save photo</button>
+            <button id="btnResetGallery" class="btn secondary" type="button">New / clear form</button>
+            <div id="gFormStatus" class="small" style="align-self:center;"></div>
+          </div>
+        </div>
+
+        <div class="section-title" style="font-size:13px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--text-light); margin:24px 0 10px;">All gallery photos</div>
+        <div id="galleryList"></div>
       </div>
 
     </div>
@@ -249,13 +298,15 @@
       return json;
     }
 
-    // ── Tabs ──
-    document.querySelectorAll(".aht-tab").forEach(btn => {
+    // ── Tabs ── (scoped to #mainTabs so this doesn't also match the
+    // nested #heroPlacementTabs sub-tabs, which share the .aht-tab class)
+    document.querySelectorAll("#mainTabs .aht-tab").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".aht-tab").forEach(b => b.classList.toggle("active", b === btn));
+        document.querySelectorAll("#mainTabs .aht-tab").forEach(b => b.classList.toggle("active", b === btn));
         const tab = btn.dataset.tab;
         document.getElementById("panelHero").classList.toggle("active", tab === "hero");
         document.getElementById("panelTestimonials").classList.toggle("active", tab === "testimonials");
+        document.getElementById("panelGallery").classList.toggle("active", tab === "gallery");
       });
     });
 
@@ -283,6 +334,7 @@
       h_desktop_file: IMAGE_PRESETS.heroDesktop,
       h_mobile_file: IMAGE_PRESETS.heroMobile,
       t_photo_file: IMAGE_PRESETS.testimonialPhoto,
+      g_photo_file: IMAGE_PRESETS.testimonialPhoto,
     };
 
     async function uploadImageIfSelected(entity, fileInputId, hiddenInputId, statusEl) {
@@ -492,7 +544,7 @@
             <div style="font-weight:700;">${escapeHtml(t.customer_name || "")} <span class="small" style="font-weight:400; color:var(--text-light);">${escapeHtml(t.customer_place || "")}</span>
               <span class="pm-badge ${t.is_active ? "active" : "inactive"}" style="margin-left:8px;">${t.is_active ? "Active" : "Inactive"}</span>
             </div>
-            <div class="small" style="color:var(--text-light); margin-top:4px;">${t.quote ? `"${escapeHtml(t.quote)}"` : "<em>Photo only — no quote, won't appear in Testimonials</em>"}</div>
+            <div class="small" style="color:var(--text-light); margin-top:4px;">"${escapeHtml(t.quote || "")}"</div>
             <div class="small" style="color:var(--text-light); margin-top:2px;">${"★".repeat(Math.max(0, Math.min(5, t.stars || 0)))} · Order ${escapeHtml(String(t.sort_order ?? 0))} · Updated ${new Date(t.updated_at).toLocaleString("en-IN")}</div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -520,9 +572,12 @@
       });
     }
 
+    // Only rows with a written quote belong on the Testimonials tab — a
+    // photo-only row (added via the Customer Gallery tab) lives there instead.
     async function loadTestiList() {
       const result = await authedFetch({ action: "list", entity: "testimonial" });
-      renderTestiList(result.items || []);
+      const items = (result.items || []).filter((t) => t.quote);
+      renderTestiList(items);
     }
 
     document.getElementById("btnResetTesti").addEventListener("click", clearTestiForm);
@@ -554,6 +609,121 @@
       }
     });
 
+    /* ══════════ CUSTOMER GALLERY ══════════ */
+    // Same backing table/entity ("testimonial") as above, but this tab only
+    // ever shows/creates rows with no quote — a plain photo. See the
+    // comment on #panelGallery for why this is a separate tab rather than
+    // a field inside the Testimonials form.
+
+    const gFormStatus = document.getElementById("gFormStatus");
+    const gFormTitle  = document.getElementById("gFormTitle");
+
+    function clearGalleryForm() {
+      document.getElementById("g_id").value = "";
+      document.getElementById("g_customer_name").value = "";
+      document.getElementById("g_customer_place").value = "";
+      document.getElementById("g_sort_order").value = "0";
+      document.getElementById("g_is_active").checked = true;
+      document.getElementById("g_photo_url").value = "";
+      document.getElementById("g_photo_file").value = "";
+      renderImagePreview("galleryPhotoPreview", "g_photo_url", "g_photo_file", "");
+      gFormTitle.textContent = "New gallery photo";
+      gFormStatus.textContent = "";
+    }
+
+    function fillGalleryForm(t) {
+      document.getElementById("g_id").value = t.id;
+      document.getElementById("g_customer_name").value = t.customer_name || "";
+      document.getElementById("g_customer_place").value = t.customer_place || "";
+      document.getElementById("g_sort_order").value = String(t.sort_order ?? 0);
+      document.getElementById("g_is_active").checked = !!t.is_active;
+      document.getElementById("g_photo_url").value = t.photo_url || "";
+      document.getElementById("g_photo_file").value = "";
+      renderImagePreview("galleryPhotoPreview", "g_photo_url", "g_photo_file", t.photo_url || "");
+      gFormTitle.textContent = "Editing gallery photo";
+      gFormStatus.textContent = "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderGalleryList(items) {
+      const list = document.getElementById("galleryList");
+      if (!items.length) {
+        list.innerHTML = '<div class="small" style="color:var(--text-light);">No gallery photos yet — add one above. (With zero active photos, the homepage\'s "As Worn By You" section is simply hidden.)</div>';
+        return;
+      }
+      list.innerHTML = items.map(t => `
+        <div class="pm-list-item">
+          <img class="pm-thumb" src="${safeSrc(t.photo_url || "")}" alt="" onerror="this.style.visibility='hidden'">
+          <div style="flex:1; min-width:180px;">
+            <div style="font-weight:700;">${escapeHtml(t.customer_name || "(no name)")} <span class="small" style="font-weight:400; color:var(--text-light);">${escapeHtml(t.customer_place || "")}</span>
+              <span class="pm-badge ${t.is_active ? "active" : "inactive"}" style="margin-left:8px;">${t.is_active ? "Active" : "Inactive"}</span>
+            </div>
+            <div class="small" style="color:var(--text-light); margin-top:2px;">Order ${escapeHtml(String(t.sort_order ?? 0))} · Updated ${new Date(t.updated_at).toLocaleString("en-IN")}</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn secondary" style="padding:6px 12px; font-size:12px;" data-edit="${escapeAttr(t.id)}">Edit</button>
+            <button class="btn secondary" style="padding:6px 12px; font-size:12px; color:#a13d3d; border-color:rgba(161,61,61,.3);" data-delete="${escapeAttr(t.id)}">Delete</button>
+          </div>
+        </div>
+      `).join("");
+
+      const byId = new Map(items.map(t => [t.id, t]));
+      list.querySelectorAll("button[data-edit]").forEach(btn => {
+        btn.addEventListener("click", () => fillGalleryForm(byId.get(btn.dataset.edit)));
+      });
+      list.querySelectorAll("button[data-delete]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          if (!confirm("Delete this gallery photo? This cannot be undone.")) return;
+          try {
+            await authedFetch({ action: "delete", entity: "testimonial", id: btn.dataset.delete });
+            clearGalleryForm();
+            await loadGalleryList();
+          } catch (e) {
+            alert("Delete failed: " + e.message);
+          }
+        });
+      });
+    }
+
+    // Only rows with no quote belong here — a written testimonial (added
+    // via the Testimonials tab) lives there instead, even though it's the
+    // same table under the hood.
+    async function loadGalleryList() {
+      const result = await authedFetch({ action: "list", entity: "testimonial" });
+      const items = (result.items || []).filter((t) => !t.quote);
+      renderGalleryList(items);
+    }
+
+    document.getElementById("btnResetGallery").addEventListener("click", clearGalleryForm);
+
+    document.getElementById("btnSaveGallery").addEventListener("click", async () => {
+      gFormStatus.textContent = "Saving…";
+      try {
+        const photo_url = await uploadImageIfSelected("testimonial", "g_photo_file", "g_photo_url", gFormStatus);
+        if (!photo_url) throw new Error("Please choose a photo.");
+
+        const payload = {
+          action: "save",
+          entity: "testimonial",
+          id: document.getElementById("g_id").value || null,
+          quote: "",
+          customer_name: document.getElementById("g_customer_name").value,
+          customer_place: document.getElementById("g_customer_place").value,
+          stars: 5,
+          photo_url,
+          sort_order: Number(document.getElementById("g_sort_order").value || 0),
+          is_active: document.getElementById("g_is_active").checked,
+        };
+        gFormStatus.textContent = "Saving…";
+        const result = await authedFetch(payload);
+        fillGalleryForm(result.item);
+        gFormStatus.textContent = "Saved.";
+        await loadGalleryList();
+      } catch (e) {
+        gFormStatus.textContent = "Error: " + e.message;
+      }
+    });
+
     /* ══════════ AUTH GATE ══════════ */
 
     async function initAdmin() {
@@ -578,7 +748,8 @@
 
         clearHeroForm();
         clearTestiForm();
-        await Promise.all([loadHeroList(), loadTestiList()]);
+        clearGalleryForm();
+        await Promise.all([loadHeroList(), loadTestiList(), loadGalleryList()]);
       } catch (e) {
         console.error("Hero & Testimonials admin page error:", e);
         showGateError(ICON_WARN, "Something went wrong", e.message || "An unexpected error occurred.");
