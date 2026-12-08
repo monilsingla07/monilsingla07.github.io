@@ -715,8 +715,8 @@
           is_active: document.getElementById("g_is_active").checked,
         };
         gFormStatus.textContent = "Saving…";
-        const result = await authedFetch(payload);
-        fillGalleryForm(result.item);
+        await authedFetch(payload);
+        clearGalleryForm();
         gFormStatus.textContent = "Saved.";
         await loadGalleryList();
       } catch (e) {
