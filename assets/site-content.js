@@ -338,9 +338,9 @@ export async function hydrateTestimonials() {
 
 /* ────────────────── Customer gallery ────────────────── */
 
-// Real photos customers sent in of themselves wearing the piece — the
-// proof of authenticity the quote text alone can't give. Pulled from the
-// same admin-managed testimonial records (Admin -> Hero & Testimonials ->
+// Real photos from in-person sales/meetups with customers — the proof of
+// authenticity the quote text alone can't give. Pulled from the same
+// admin-managed testimonial records (Admin -> Hero & Testimonials ->
 // "Customer photo" field) as hydrateTestimonials() above, but filtered to
 // only the ones with a photo attached and rendered as its own photo-grid
 // section, not folded into the testimonial quote cards. A record can
@@ -350,7 +350,7 @@ function customerPhotoHtml(t) {
   const name = t.customer_name || "";
   const place = t.customer_place || "";
   const caption = [name, place].filter(Boolean).join(", ");
-  const alt = name ? `${name}, wearing an AhamStree piece` : "An AhamStree customer wearing their piece";
+  const alt = name ? `${name} with the AhamStree team` : "An AhamStree customer with the team";
 
   return `
     <figure class="cg-item">

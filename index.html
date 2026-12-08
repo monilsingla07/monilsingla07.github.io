@@ -369,6 +369,26 @@
         <div id="suitsRailGrid" class="grid grid-4"></div>
       </section>
 
+      <!-- Customer gallery — real photos from in-person sales/meetups with
+           customers, admin-managed via the same "Customer photo" field as
+           Testimonials (Admin -> Hero & Testimonials). Kept as its own
+           section rather than inside the testimonial quote cards, so the
+           photos read as proof, not decoration. See
+           assets/site-content.js's hydrateCustomerGallery(). Hidden
+           automatically if no testimonial currently has a photo attached.
+           Placed right after the shop-by-category rails, ahead of the
+           story band, per owner request to move it higher on the page. -->
+      <section class="section" id="customerGallerySection" hidden>
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Real Moments, Real Customers</span>
+            <h2 class="section-title">Meet Our Customers</h2>
+          </div>
+        </div>
+
+        <div id="customerGalleryGrid" class="cg-grid"></div>
+      </section>
+
       <!-- "Why handloom" story band — new section (homepage restructure,
            round 2-4). No homepage section previously told this story at
            all; it only lived on about.html, which a new visitor rarely
@@ -397,24 +417,6 @@
           </div>
           <a class="btn secondary" href="about.html">Read our story</a>
         </div>
-      </section>
-
-      <!-- Customer gallery — real photos customers sent in of themselves
-           wearing the piece, admin-managed via the same "Customer photo"
-           field as Testimonials (Admin → Hero & Testimonials). Kept as
-           its own section rather than inside the testimonial quote cards,
-           so the photos read as proof, not decoration. See
-           assets/site-content.js's hydrateCustomerGallery(). Hidden
-           automatically if no testimonial currently has a photo attached. -->
-      <section class="section" id="customerGallerySection" hidden>
-        <div class="section-head">
-          <div>
-            <span class="section-kicker">Real Customers, Real Sarees</span>
-            <h2 class="section-title">As Worn By You</h2>
-          </div>
-        </div>
-
-        <div id="customerGalleryGrid" class="cg-grid"></div>
       </section>
 
       <!-- Testimonials — admin-managed (Admin → Hero & Testimonials), see
