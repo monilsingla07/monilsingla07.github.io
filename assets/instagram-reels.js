@@ -96,6 +96,37 @@ function reelCard(r) {
   return legacyEmbedCard(r);
 }
 
+// Auto-play each reel's silent preview while it's in view while scrolling,
+// pausing once it scrolls out — same browsing feel as Instagram's own
+// in-feed reels. Only the self-hosted <video> cards (videoCard above) are
+// controllable this way; legacy Instagram-embed cards (no video_url) stay
+// static, since that iframe is cross-origin and exposes no playback API.
+// Skipped entirely for prefers-reduced-motion, per WCAG motion guidance —
+// those visitors keep the static thumbnail + play overlay, same as before
+// this existed, and can still tap through to watch on Instagram.
+let _reelAutoplayObserver = null;
+function observeReelAutoplay(box) {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!("IntersectionObserver" in window)) return;
+
+  if (_reelAutoplayObserver) _reelAutoplayObserver.disconnect();
+  _reelAutoplayObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      const video = entry.target;
+      const media = video.closest(".ig-media");
+      if (entry.isIntersecting) {
+        media?.classList.add("is-playing");
+        video.play().catch(() => {}); // autoplay can still be blocked by the browser; the static poster/overlay is the fallback
+      } else {
+        video.pause();
+        media?.classList.remove("is-playing");
+      }
+    }
+  }, { threshold: 0.5 });
+
+  box.querySelectorAll(".ig-video").forEach((v) => _reelAutoplayObserver.observe(v));
+}
+
 export async function hydrateInstagramReels() {
   const section = document.getElementById("instagramReelsSection");
   const box = document.getElementById("instagramReelsStrip");
@@ -114,6 +145,7 @@ export async function hydrateInstagramReels() {
     }
 
     box.innerHTML = reels.map(reelCard).join("");
+    observeReelAutoplay(box);
 
     // Only needed for any legacy (video-less) reels still using the old
     // Instagram embed widget.

@@ -1157,10 +1157,49 @@ function mountHelpCta() {
   document.body.appendChild(a);
 }
 
+// Back-to-top button — site-wide (every page that imports ui.js), except
+// admin screens where it'd just be clutter next to the admin's own chrome.
+// Bottom-left so it never collides with the WhatsApp help bubble, which
+// already owns bottom-right on every page. Fades in once there's enough
+// page to make it useful, scrolls smoothly on click — instantly instead for
+// prefers-reduced-motion, per UX-037-style motion guidance.
+const BACK_TO_TOP_SHOW_AFTER = 600;
+function mountBackToTop() {
+  if (document.querySelector(".back-to-top")) return;
+  if (/\/admin/i.test(location.pathname)) return;
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "back-to-top";
+  btn.setAttribute("aria-label", "Back to top");
+  btn.innerHTML = icon("chevron-up", { size: 22 });
+  document.body.appendChild(btn);
+
+  let ticking = false;
+  const updateVisibility = () => {
+    ticking = false;
+    btn.classList.toggle("is-visible", window.scrollY > BACK_TO_TOP_SHOW_AFTER);
+  };
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(updateVisibility);
+  }, { passive: true });
+  updateVisibility();
+
+  btn.addEventListener("click", () => {
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  });
+}
+
 // checkout.html is header-less and only imports this module for announce(),
 // so mount on DOM-ready here instead of from hydrateHeaderAuth().
 if (typeof document !== "undefined") {
-  const mountSafe = () => { try { mountHelpCta(); } catch (_) {} };
+  const mountSafe = () => {
+    try { mountHelpCta(); } catch (_) {}
+    try { mountBackToTop(); } catch (_) {}
+  };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountSafe, { once: true });
   else mountSafe();
 }
