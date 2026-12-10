@@ -266,13 +266,15 @@
            Wraps to 2 columns on mobile — see .qj-band/.qj-row in
            styles.css. -->
       <section class="section" style="margin-top:4px;">
-        <div class="qj-band">
-          <span class="qj-kicker">Go On, Explore</span>
-          <div id="quickJumpRow" class="qj-row" aria-label="Shop by category or collection">
-            <div class="qj-tile is-skeleton" aria-hidden="true"></div>
-            <div class="qj-tile is-skeleton" aria-hidden="true"></div>
-            <div class="qj-tile is-skeleton" aria-hidden="true"></div>
-            <div class="qj-tile is-skeleton" aria-hidden="true"></div>
+        <div class="qj-band bleed">
+          <div class="container">
+            <span class="qj-kicker">Go On, Explore</span>
+            <div id="quickJumpRow" class="qj-row" aria-label="Shop by category or collection">
+              <div class="qj-tile is-skeleton" aria-hidden="true"></div>
+              <div class="qj-tile is-skeleton" aria-hidden="true"></div>
+              <div class="qj-tile is-skeleton" aria-hidden="true"></div>
+              <div class="qj-tile is-skeleton" aria-hidden="true"></div>
+            </div>
           </div>
         </div>
       </section>
@@ -314,20 +316,22 @@
            (round 5); still the strongest visual browsing section on the
            page, just no longer the very first thing after the quick-jump
            row now that New Arrivals has its own banner + grid up top. -->
-      <section class="section section-tinted">
-        <div class="section-head">
-          <div>
-            <span class="section-kicker">Curated For You</span>
-            <h2 class="section-title">Curated Collections</h2>
+      <section class="section section-tinted bleed">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">Curated For You</span>
+              <h2 class="section-title">Curated Collections</h2>
+            </div>
+            <a class="section-link" href="collections.html">View all</a>
           </div>
-          <a class="section-link" href="collections.html">View all</a>
-        </div>
 
-        <div id="homeCollectionTiles" class="category-tiles">
-          <div class="cat-tile is-skeleton" aria-hidden="true"></div>
-          <div class="cat-tile is-skeleton" aria-hidden="true"></div>
-          <div class="cat-tile is-skeleton" aria-hidden="true"></div>
-          <div class="cat-tile is-skeleton" aria-hidden="true"></div>
+          <div id="homeCollectionTiles" class="category-tiles">
+            <div class="cat-tile is-skeleton" aria-hidden="true"></div>
+            <div class="cat-tile is-skeleton" aria-hidden="true"></div>
+            <div class="cat-tile is-skeleton" aria-hidden="true"></div>
+            <div class="cat-tile is-skeleton" aria-hidden="true"></div>
+          </div>
         </div>
       </section>
 
@@ -437,13 +441,15 @@
            fake Instagram chrome (like/comment/share icons, "54 likes",
            comment input) that was here before — see
            assets/instagram-reels.js. -->
-      <section class="section section-tinted" id="instagramReelsSection">
-        <div class="section-head">
-          <h2 class="section-title">From Our Instagram</h2>
-          <a class="section-link section-follow-link" href="https://www.instagram.com/ahamstree/" target="_blank" rel="noopener noreferrer">Follow @ahamstree</a>
-        </div>
+      <section class="section section-tinted bleed" id="instagramReelsSection">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">From Our Instagram</h2>
+            <a class="section-link section-follow-link" href="https://www.instagram.com/ahamstree/" target="_blank" rel="noopener noreferrer">Follow @ahamstree</a>
+          </div>
 
-        <div id="instagramReelsStrip" class="reel-strip"></div>
+          <div id="instagramReelsStrip" class="reel-strip"></div>
+        </div>
       </section>
 
     </div>
