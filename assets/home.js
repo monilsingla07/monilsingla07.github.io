@@ -77,11 +77,11 @@ function renderCollectionsShowcase(rows){
   }).join("");
 }
 
-/* ------------------ Quick-jump circle row ------------------ */
+/* ------------------ Quick-jump tile band ------------------ */
 // A fast, visual way to jump straight into Sarees/Suits/New Arrivals/Sale
 // or any curated collection — one tap, no scrolling, no price/story
-// required first (see the homepage restructure discussion: inspired by
-// Suta's circular category row). Fully admin-controlled: every circle's
+// required first (see the homepage restructure discussion: Chidiya.com-style
+// photo tiles on a brand-color band). Fully admin-controlled: every tile's
 // label, photo, and redirect link live in the home_quicklinks table
 // (Admin → Product Catalogue → Homepage Row), not hardcoded here.
 
@@ -89,9 +89,8 @@ function quickJumpItemHtml(href, label, photoUrl){
   const photo = safeCssUrl(photoUrl || "");
   const style = photo ? ` style="background-image:url('${photo}')"` : "";
   return `
-    <a class="qj-item" href="${escapeAttr(href)}">
-      <span class="qj-circle${photo ? "" : " is-empty"}"${style}></span>
-      <span class="qj-label">${escapeHtml(label)}</span>
+    <a class="qj-tile${photo ? "" : " is-empty"}" href="${escapeAttr(href)}"${style}>
+      <span class="qj-tile-label">${escapeHtml(label)}</span>
     </a>
   `;
 }

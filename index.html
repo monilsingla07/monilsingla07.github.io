@@ -258,20 +258,22 @@
         </div>
       </section>
 
-      <!-- Quick-jump circle row — one tap straight into Sarees, Suits, New
-           Arrivals, Sale, or any curated collection. Replaces the old flat
-           Sarees/Suits text tiles. Inspired by Suta.in's circular category
-           row (homepage restructure, round 4) — adapted to this catalog's
-           real breadth (2 categories + 4 collections, not a dozen product
-           types), with real photo thumbnails rather than abstract icons.
-           Horizontally scrollable on mobile, wraps on desktop — see
-           .qj-row in styles.css. -->
+      <!-- Quick-jump tile band — one tap straight into Sarees, Suits, New
+           Arrivals, Sale, or any curated collection. Chidiya.com-style photo
+           tiles on a solid brand-color band (homepage restructure, round 7),
+           replacing the earlier Suta.in-style circular thumbnail row. Same
+           home_quicklinks data source as before — only the look changed.
+           Wraps to 2 columns on mobile — see .qj-band/.qj-row in
+           styles.css. -->
       <section class="section" style="margin-top:4px;">
-        <div id="quickJumpRow" class="qj-row" aria-label="Shop by category or collection">
-          <div class="qj-item is-skeleton" aria-hidden="true"><span class="qj-circle"></span></div>
-          <div class="qj-item is-skeleton" aria-hidden="true"><span class="qj-circle"></span></div>
-          <div class="qj-item is-skeleton" aria-hidden="true"><span class="qj-circle"></span></div>
-          <div class="qj-item is-skeleton" aria-hidden="true"><span class="qj-circle"></span></div>
+        <div class="qj-band">
+          <span class="qj-kicker">Go On, Explore</span>
+          <div id="quickJumpRow" class="qj-row" aria-label="Shop by category or collection">
+            <div class="qj-tile is-skeleton" aria-hidden="true"></div>
+            <div class="qj-tile is-skeleton" aria-hidden="true"></div>
+            <div class="qj-tile is-skeleton" aria-hidden="true"></div>
+            <div class="qj-tile is-skeleton" aria-hidden="true"></div>
+          </div>
         </div>
       </section>
 
